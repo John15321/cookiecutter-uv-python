@@ -1,0 +1,9 @@
+{
+    "author_full_name": "Jan Bronicki",
+    "author_email": "janbronicki@gmail.com",
+    "project_full_name": "Hello World",
+    "project_slug": "{{ cookiecutter.project_full_name.lower().replace(' ', '-') }}",
+    "project_short_description": "Prints out Hello World!",
+    "python_version": "3.12",
+    "license": ["MIT", "Apache-2.0", "BSD-3-Clause", "GPL-3.0", "None"]
+}

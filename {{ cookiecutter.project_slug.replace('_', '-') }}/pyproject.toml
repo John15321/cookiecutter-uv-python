@@ -1,0 +1,100 @@
+[project]
+name = "{{ cookiecutter.project_slug.replace(' ', '-') }}"
+version = "0.1.0"
+description = "{{ cookiecutter.project_short_description }}"
+authors = [
+    { name = "{{ cookiecutter.author_full_name }}", email = "{{ cookiecutter.author_email }}" }
+]
+readme = "README.md"
+requires-python = ">={{ cookiecutter.python_version }}"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    # Add more here...
+]
+
+# Core dependencies
+dependencies = [
+
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-cov", 
+    "pytest-mock",
+    "ruff",
+    "mypy",
+    "types-setuptools",
+]
+
+
+[project.urls]
+Homepage = "https://github.com/{{ cookiecutter.author_full_name.lower().replace(' ', '') }}/{{ cookiecutter.project_slug.replace(' ', '-') }}"
+Repository = "https://github.com/{{ cookiecutter.author_full_name.lower().replace(' ', '') }}/{{ cookiecutter.project_slug.replace(' ', '-') }}"
+Issues = "https://github.com/{{ cookiecutter.author_full_name.lower().replace(' ', '') }}/{{ cookiecutter.project_slug.replace(' ', '-') }}/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+fix = true
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = [
+    "--cov={{ cookiecutter.project_slug.replace(' ', '-').replace('-', '_') }}",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-report=xml",
+    "--cov-branch",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "tests/*",
+    "*/__init__.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+]
+
+[tool.mypy]
+python_version = "{{ cookiecutter.python_version }}"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true

@@ -1,0 +1,59 @@
+# 🚀 Modern Python Cookiecutter Template
+
+Fast Python project template using **UV** and **Ruff** for modern development.
+
+## ✨ Features
+
+- ⚡ Fast dependency management with UV
+- 🎨 Code quality with Ruff + mypy  
+- 🧪 Testing with pytest
+- 🚀 CI/CD with GitHub Actions
+- 🔄 Automated releases
+- � Modern packaging
+
+## 🎯 Usage
+
+```bash
+# Generate a new project
+cookiecutter gh:yourusername/cookiecutter-uv-python
+
+# Follow the prompts, then:
+cd your-new-project
+make setup  # Set up development environment
+```
+
+The template automatically creates a ready-to-use Python project with all modern tooling configured.
+
+## ⚙️ Template Options
+
+The template prompts for:
+- Project name and description
+- Author information
+- Python version (3.12+ recommended)
+- License choice
+
+## 📁 Generated Project Structure
+
+The template creates a modern Python project with:
+- Source code in `src/` directory
+- Tests in `tests/` directory  
+- Modern `pyproject.toml` configuration
+- GitHub Actions CI/CD workflows
+- Development tools configuration (ruff, mypy, pytest)
+- Documentation templates and licensing
+
+## �️ Generated Project
+
+Each project includes:
+- Modern `pyproject.toml` configuration
+- Makefile with development commands
+- GitHub Actions workflows
+```bash
+make help     # See commands
+make check    # Run all checks
+make fix      # Auto-fix issues
+```
+
+## 📄 License
+
+MIT License - see [LICENSE](LICENSE)
