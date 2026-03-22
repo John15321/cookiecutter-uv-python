@@ -14,7 +14,7 @@ Fast Python project template using **UV** and **Ruff** for modern development.
 ## 🎯 Usage
 
 ```bash
-cookiecutter gh:yourusername/cookiecutter-uv-python
+cookiecutter gh:John15321/cookiecutter-uv-python
 cd your-project
 make setup
 ```
