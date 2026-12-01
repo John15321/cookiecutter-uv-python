@@ -16,24 +16,24 @@
 #     runs-on: ubuntu-latest
 #     steps:
 #       - name: Checkout code
-#         uses: actions/checkout@v4
+#         uses: actions/checkout@v7
 
 #       - name: Set up Python
-#         uses: actions/setup-python@v4
+#         uses: actions/setup-python@v7
 #         with:
 #           python-version: "3.12"
 
 #       - name: Install uv
-#         uses: astral-sh/setup-uv@v4
+#         uses: astral-sh/setup-uv@v10
 #         with:
-#           version: "0.5.4"
+#           version: "latest"
 
 #       - name: Build package
 #         run: |
 #           uv build
 
 #       - name: Upload build artifacts
-#         uses: actions/upload-artifact@v3
+#         uses: actions/upload-artifact@v7
 #         with:
 #           name: dist
 #           path: dist/
@@ -51,7 +51,7 @@
 
 #     steps:
 #       - name: Download build artifacts
-#         uses: actions/download-artifact@v3
+#         uses: actions/download-artifact@v8
 #         with:
 #           name: dist
 #           path: dist/
